@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local tooling
+.venv/
+venv/
+env/
+.env
+src/prescription_ocr/.env
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local SQLite/runtime data
+data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Local screenshots and manual test uploads
+tests/test_img.png
+
+# Editor files
+.idea/
+.vscode/
+*.swp

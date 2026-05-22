@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>處方簽 OCR</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>處方簽 OCR</h1>
+          <p id="status" role="status">準備就緒</p>
+        </div>
+        <button id="refreshButton" class="icon-button" type="button" title="重新整理清單" aria-label="重新整理清單">↻</button>
+      </header>
+
+      <section class="workspace" aria-label="處方簽 OCR 工作區">
+        <div class="capture-panel">
+          <div class="camera-box">
+            <video id="cameraPreview" autoplay playsinline muted></video>
+            <div id="cameraPlaceholder" class="camera-placeholder">相機預覽</div>
+          </div>
+          <div class="capture-actions">
+            <button id="startCameraButton" type="button">開啟相機</button>
+            <button id="captureButton" type="button">拍照辨識</button>
+            <label class="file-button">
+              上傳辨識
+              <input id="fileInput" type="file" accept="image/*" />
+            </label>
+          </div>
+          <canvas id="captureCanvas" hidden></canvas>
+        </div>
+
+        <form id="prescriptionForm" class="editor-panel">
+          <input id="prescriptionId" type="hidden" />
+          <div class="form-grid">
+            <label>
+              病患姓名
+              <input id="patientName" name="patient_name" autocomplete="off" />
+            </label>
+            <label>
+              診所名稱
+              <input id="clinicName" name="clinic_name" autocomplete="off" />
+            </label>
+            <label>
+              產品名稱
+              <textarea id="productName" name="product_name" rows="3"></textarea>
+            </label>
+            <label>
+              處方時間
+              <input id="prescriptionDatetime" name="prescription_datetime" autocomplete="off" placeholder="YYYY-MM-DD HH:mm" />
+            </label>
+          </div>
+          <div class="form-actions">
+            <button id="saveButton" type="submit">儲存</button>
+            <button id="newButton" type="button" class="secondary">新增</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="list-panel" aria-label="處方簽清單">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>病患姓名</th>
+                <th>診所名稱</th>
+                <th>產品名稱</th>
+                <th>處方時間</th>
+                <th class="actions-col">操作</th>
+              </tr>
+            </thead>
+            <tbody id="prescriptionTableBody">
+              <tr>
+                <td colspan="5" class="empty-cell">載入中...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

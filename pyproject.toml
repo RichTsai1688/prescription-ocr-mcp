@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prescription-ocr-mcp"
+version = "0.1.0"
+description = "Local prescription OCR Web UI and stdio MCP service."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.110",
+  "mcp>=1.9",
+  "openai>=2.0",
+  "pillow>=10",
+  "python-dotenv>=1.0",
+  "python-multipart>=0.0.9",
+  "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27",
+  "pytest>=8.0",
+]
+
+[project.scripts]
+prescription-ocr-mcp = "prescription_ocr.mcp_server:main"
+prescription-ocr-web = "prescription_ocr.web:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+prescription_ocr = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

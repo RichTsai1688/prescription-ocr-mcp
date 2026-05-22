@@ -1,0 +1,6 @@
+interface:
+  display_name: "Prescription OCR MCP"
+  short_description: "Run local prescription OCR MCP tools"
+  default_prompt: "Use $prescription-ocr-mcp to run the local prescription OCR MCP server and verify the available tools."
+policy:
+  allow_implicit_invocation: true
